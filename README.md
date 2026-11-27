@@ -6,6 +6,7 @@ Turn a Markdown CV into a clean, ATS-friendly PDF.
 python -m venv .venv && .venv/bin/pip install -e ".[test]"
 .venv/bin/mdcv2pdf CV.md     # → output/CV.pdf
 .venv/bin/mdcv2pdf CV.md -o out.pdf
+.venv/bin/python -m mdcv2pdf CV.md   # same thing, via python -m
 .venv/bin/pytest             # tests against the sample CV
 .venv/bin/pytest --cv CV.md  # …and against your own CV too
 ```
