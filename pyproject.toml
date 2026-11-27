@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mdcv2pdf"
+version = "0.1.0"
+description = "Turn a Markdown CV into a clean, ATS-friendly PDF."
+requires-python = ">=3.10"
+dependencies = [
+    "markdown-it-py[linkify]>=3.0",
+    "reportlab>=4.0",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest>=8",
+    "pdfminer.six>=20231228",
+    "pypdf>=4",
+]
+
+[project.scripts]
+mdcv2pdf = "mdcv2pdf.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+mdcv2pdf = ["fonts/*.ttf", "fonts/OFL.txt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
